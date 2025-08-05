@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import type { JSX } from 'react';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 import galioConfig from '../../../config/galio.json';
@@ -25,7 +26,7 @@ function Icon({
     medium = false,
     large = false,
     ...rest
-}: IconProps): React.ReactElement | null {
+}: IconProps): JSX.Element | null {
     const theme = useGalioTheme();
 
     const iconSize = 

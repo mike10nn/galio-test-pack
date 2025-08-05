@@ -1,4 +1,5 @@
 import React, { memo, useMemo } from 'react';
+import type { JSX } from 'react';
 import { Platform, StyleProp, StyleSheet, Text, TextStyle } from 'react-native';
 import { normalize } from '../../helpers/normalize';
 import GalioTheme, { useGalioTheme } from '../../theme';
@@ -49,7 +50,7 @@ function Typography({
     theme: propTheme,
     shadow = false,
     ...rest
-}: TypographyProps): React.ReactElement {
+}: TypographyProps): JSX.Element {
     const theme = useGalioTheme?.() || propTheme || GalioTheme;
 
     const getShadowStyle = (): TextStyle | undefined => {
@@ -58,16 +59,12 @@ function Typography({
             return { textShadow: '0px 2px 8px rgba(0, 0, 0, 1)' } as any;
         } else if (Platform.OS === 'ios') {
             return {
-                textShadowColor: '#000',
-                textShadowOffset: { width: 0, height: 2 },
-                textShadowRadius: 8,
-            };
+                textShadow: '0px 2px 8px rgba(0, 0, 0, 1)',
+            } as any;
         } else if (Platform.OS === 'android') {
             return {
-                textShadowColor: '#000',
-                textShadowOffset: { width: 0, height: 2 },
-                textShadowRadius: 8,
-            }; 
+                textShadow: '0px 2px 8px rgba(0, 0, 0, 1)',
+            } as any; 
         }
         return undefined;
     };

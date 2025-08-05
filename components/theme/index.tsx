@@ -1,4 +1,5 @@
 import React, { createContext, ReactNode, useContext, useMemo } from 'react';
+import type { JSX } from 'react';
 
 import GALIO_COLORS from './colors';
 import GALIO_SIZES from './sizes';
@@ -33,7 +34,7 @@ export function useGalioTheme(): GalioTheme {
     return theme;
 }
 
-export function GalioProvider({ theme = {}, children} : GalioProviderProps): React.ReactElement {
+export function GalioProvider({ theme = {}, children} : GalioProviderProps): JSX.Element {
     const providerTheme = useMemo<GalioTheme>(()=> ({
         COLORS: { ...DEFAULT_THEME.COLORS, ...theme?.COLORS},
         SIZES: { ...DEFAULT_THEME.SIZES, ...theme?.SIZES},

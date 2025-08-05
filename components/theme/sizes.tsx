@@ -87,5 +87,5 @@ const SIZES = {
   RADIO_THICKNESS: 2,
 
 };
-
 export default SIZES;
+
