@@ -1,6 +1,8 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Typography from '../components/ui/ions/text';
+
+import {Toast, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon, Block} from 'galio-framework'
+
 
 export default function TypographyScreen() {
   return (

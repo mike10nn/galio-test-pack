@@ -1,7 +1,8 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Button from '../components/ui/atoms/Button';
-import Typography from '../components/ui/ions/text';
+
+
+import {Toast, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon} from 'galio-framework'
 
 export default function ButtonsScreen() {
   return (

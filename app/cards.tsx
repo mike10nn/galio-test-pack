@@ -1,9 +1,8 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Card from '../components/Card';
-import Typography from '../components/ui/ions/text';
-import Block from '../components/Block';
+
+import {Toast, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon, Block} from 'galio-framework'
 
 const { width } = Dimensions.get('window');
 

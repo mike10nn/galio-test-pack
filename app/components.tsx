@@ -1,8 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View, Platform } from 'react-native';
-import Typography from '../components/ui/ions/text';
-import Button from '../components/ui/atoms/Button';
-import Icon from '../components/ui/ions/icon';
+
+
+import {Toast, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon, Block} from 'galio-framework'
 import { useRouter } from 'expo-router';
 
 export default function ComponentsScreen() {

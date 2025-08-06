@@ -82,7 +82,7 @@ function Toast({
         
         if (!isShow && internalIsShow) {
             console.log('Hiding toast');
-            setOpacity(0); // Set opacity immediately for fallback
+            setOpacity(0); 
             
             animationRef.current = Animated.timing(fadeAnim, {
                 toValue: 0,

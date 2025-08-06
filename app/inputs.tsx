@@ -1,7 +1,7 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Input from '../components/ui/atoms/Input';
-import Typography from '../components/ui/ions/text';
+
+import {Toast, Input, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon, Block} from 'galio-framework'
 
 export default function InputsScreen() {
   const [value, setValue] = React.useState('');

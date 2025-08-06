@@ -1,13 +1,7 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Toast from '../components/Toast';
-import DeckSwiper from '../components/DeckSwiper';
-import Accordion from '../components/Accordion';
-import Card from '../components/Card';
-import Slider from '../components/Slider';
-import Typography from '../components/ui/ions/text';
-import Button from '../components/ui/atoms/Button';
-import Icon from '../components/ui/ions/icon';
+
+import {Toast, DeckSwiper, Accordion, Card,Slider, Text as Typography, Button, Icon} from 'galio-framework'
 
 export default function AdvancedScreen() {
   const [toastVisible, setToastVisible] = React.useState(false);
@@ -17,7 +11,24 @@ export default function AdvancedScreen() {
   const [swipeCount, setSwipeCount] = React.useState(0);
   const [swipeDirection, setSwipeDirection] = React.useState('');
   const [value, setValue] = React.useState('');
-  const [sliderValue, setSliderValue] = React.useState(0);
+  const [sliderValue, setSliderValue] = React.useState<number>(0);
+  const [sliderValues, setSliderValues] = React.useState({
+    basic: 50,
+    customRange: 75,
+    stepped: 25,
+    disabled: 40,
+    customColor: 30,
+    smallRange: 2,
+    largeRange: 500,
+    negativeRange: -25,
+  });
+
+  const handleSliderChange = (key: string, value: number) => {
+    setSliderValues(prev => ({
+      ...prev,
+      [key]: value
+    }));
+  };
 
   const showToast = (message: string, color: string = 'primary', position: 'top' | 'center' | 'bottom' = 'top') => {
     console.log('showToast called:', { message, color, position });
@@ -488,24 +499,264 @@ export default function AdvancedScreen() {
           <Typography h4 bold color="#2E86AB">
             🎚️ Slider Components
           </Typography>
+          
+          {/* Basic Slider */}
           <View style={styles.subsection}>
             <Typography h4 bold>Basic Slider</Typography>
             <Typography p muted>
-              Test the basic slider functionality.
+              Standard slider with 0-100 range.
             </Typography>
             <Slider
-              value={0}
-              
-              onValueChange={(value) => setSliderValue(value)}
+              value={sliderValues.basic}
+              onValueChange={(value) => handleSliderChange('basic', value)}
               minimumValue={0}
               maximumValue={100}
-              step={1}
               activeColor="#2E86AB"
               containerStyle={styles.slider}
             />
             <Typography p muted>
-              Current slider value: {sliderValue}
+              Current value: {sliderValues.basic}
             </Typography>
+          </View>
+
+          {/* Custom Range Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Custom Range Slider</Typography>
+            <Typography p muted>
+              Slider with custom range (0-200).
+            </Typography>
+            <Slider
+              value={sliderValues.customRange}
+              onValueChange={(value) => handleSliderChange('customRange', value)}
+              minimumValue={0}
+              maximumValue={200}
+              activeColor="#FF6B6B"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.customRange}
+            </Typography>
+          </View>
+
+          {/* Stepped Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Stepped Slider</Typography>
+            <Typography p muted>
+              Slider with step increments of 5.
+            </Typography>
+            <Slider
+              value={sliderValues.stepped}
+              onValueChange={(value) => handleSliderChange('stepped', value)}
+              minimumValue={0}
+              maximumValue={100}
+              step={5}
+              activeColor="#4ECDC4"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.stepped} (step: 5)
+            </Typography>
+          </View>
+
+          {/* Disabled Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Disabled Slider</Typography>
+            <Typography p muted>
+              Slider in disabled state.
+            </Typography>
+            <Slider
+              value={sliderValues.disabled}
+              onValueChange={(value) => handleSliderChange('disabled', value)}
+              minimumValue={0}
+              maximumValue={100}
+              disabled={true}
+              activeColor="#95A5A6"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.disabled} (disabled)
+            </Typography>
+          </View>
+
+          {/* Custom Color Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Custom Color Slider</Typography>
+            <Typography p muted>
+              Slider with custom colors and styling.
+            </Typography>
+            <Slider
+              value={sliderValues.customColor}
+              onValueChange={(value) => handleSliderChange('customColor', value)}
+              minimumValue={0}
+              maximumValue={100}
+              activeColor="#9B59B6"
+              containerStyle={StyleSheet.flatten([styles.slider, { backgroundColor: '#F8F9FA' }])}
+              trackStyle={{ height: 6, borderRadius: 3 }}
+              thumbStyle={{ 
+                width: 30, 
+                height: 30, 
+                borderRadius: 15,
+                borderWidth: 3,
+                borderColor: '#9B59B6',
+                backgroundColor: '#FFFFFF'
+              }}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.customColor}
+            </Typography>
+          </View>
+
+          {/* Small Range Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Small Range Slider</Typography>
+            <Typography p muted>
+              Slider with small range (0-10).
+            </Typography>
+            <Slider
+              value={sliderValues.smallRange}
+              onValueChange={(value) => handleSliderChange('smallRange', value)}
+              minimumValue={0}
+              maximumValue={10}
+              step={1}
+              activeColor="#E67E22"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.smallRange}
+            </Typography>
+          </View>
+
+          {/* Large Range Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Large Range Slider</Typography>
+            <Typography p muted>
+              Slider with large range (0-1000).
+            </Typography>
+            <Slider
+              value={sliderValues.largeRange}
+              onValueChange={(value) => handleSliderChange('largeRange', value)}
+              minimumValue={0}
+              maximumValue={1000}
+              step={10}
+              activeColor="#E74C3C"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.largeRange}
+            </Typography>
+          </View>
+
+          {/* Negative Range Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Negative Range Slider</Typography>
+            <Typography p muted>
+              Slider with negative range (-50 to 50).
+            </Typography>
+            <Slider
+              value={sliderValues.negativeRange}
+              onValueChange={(value) => handleSliderChange('negativeRange', value)}
+              minimumValue={-50}
+              maximumValue={50}
+              step={5}
+              activeColor="#34495E"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.negativeRange}
+            </Typography>
+          </View>
+
+          {/* Decimal Step Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Decimal Step Slider</Typography>
+            <Typography p muted>
+              Slider with decimal step increments (0.1).
+            </Typography>
+            <Slider
+              value={sliderValue}
+              onValueChange={(value) => setSliderValue(value)}
+              minimumValue={0}
+              maximumValue={1}
+              step={0.1}
+              activeColor="#16A085"
+              containerStyle={styles.slider}
+            />
+            <Typography p muted>
+              Current value: {sliderValue.toFixed(1)}
+            </Typography>
+          </View>
+
+          {/* Compact Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Compact Slider</Typography>
+            <Typography p muted>
+              Slider with compact styling and smaller dimensions.
+            </Typography>
+            <Slider
+              value={sliderValues.basic}
+              onValueChange={(value) => handleSliderChange('basic', value)}
+              minimumValue={0}
+              maximumValue={100}
+              activeColor="#F39C12"
+              containerStyle={StyleSheet.flatten([styles.slider, { height: 30 }])}
+              trackStyle={{ height: 3, borderRadius: 1.5 }}
+              thumbStyle={{ 
+                width: 20, 
+                height: 20, 
+                borderRadius: 10,
+                borderWidth: 2,
+                borderColor: '#F39C12',
+                backgroundColor: '#FFFFFF'
+              }}
+            />
+            <Typography p muted>
+              Current value: {sliderValues.basic}
+            </Typography>
+          </View>
+
+          {/* Accessibility Slider */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Accessibility Slider</Typography>
+            <Typography p muted>
+              Slider with custom accessibility labels and hints.
+            </Typography>
+            <Slider
+              value={sliderValues.basic}
+              onValueChange={(value) => handleSliderChange('basic', value)}
+              minimumValue={0}
+              maximumValue={100}
+              activeColor="#8E44AD"
+              containerStyle={styles.slider}
+              accessibilityLabel="Volume control slider"
+              accessibilityHint="Drag to adjust volume level from 0 to 100"
+            />
+            <Typography p muted>
+              Current value: {sliderValues.basic}
+            </Typography>
+          </View>
+
+          {/* Interactive Example */}
+          <View style={styles.subsection}>
+            <Typography h4 bold>Interactive Example</Typography>
+            <Typography p muted>
+              All slider values: Basic: {sliderValues.basic} | Custom: {sliderValues.customRange} | Stepped: {sliderValues.stepped} | Color: {sliderValues.customColor} | Small: {sliderValues.smallRange} | Large: {sliderValues.largeRange} | Negative: {sliderValues.negativeRange}
+            </Typography>
+            <Button 
+              color="primary" 
+              onPress={() => setSliderValues({
+                basic: 50,
+                customRange: 75,
+                stepped: 25,
+                disabled: 40,
+                customColor: 30,
+                smallRange: 2,
+                largeRange: 500,
+                negativeRange: -25,
+              })}
+              style={styles.button}
+            >
+              <Typography color="white">Reset All Sliders</Typography>
+            </Button>
           </View>
         </View>
 

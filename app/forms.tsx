@@ -1,11 +1,8 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Checkbox from '../components/Checkbox';
-import Radio from '../components/Radio';
-import Slider from '../components/Slider';
-import Switch from '../components/Switch';
-import Typography from '../components/ui/ions/text';
-import Button from '../components/ui/atoms/Button';
+
+
+import {Toast, DeckSwiper, Checkbox,Radio,Accordion, Card, Slider, Text as Typography, Button, Icon, Block, Switch} from 'galio-framework'
 
 export default function FormsScreen() {
   const [checkboxStates, setCheckboxStates] = React.useState({
@@ -33,8 +30,9 @@ export default function FormsScreen() {
     basic: 50,
     customColor: 30,
     customRange: 75,
-    step: 25,
+    stepped: 25,
     disabled: 40,
+    smallRange: 2,
   });
   const [switchStates, setSwitchStates] = React.useState({
     basic: false,
@@ -333,6 +331,110 @@ export default function FormsScreen() {
             style={styles.button}
           >
             <Typography color="white">Reset All Switches</Typography>
+          </Button>
+        </View>
+      </View>
+
+      {/* Slider Section */}
+      <View style={styles.section}>
+        <Typography h3 bold color="#2E86AB">
+          🎚️ Slider Components
+        </Typography>
+
+        {/* Basic Sliders */}
+        <View style={styles.subsection}>
+          <Typography h4 bold>Basic Sliders</Typography>
+          <Typography p muted>Basic Slider: {sliderValues.basic}</Typography>
+          <Slider
+            value={sliderValues.basic}
+            onValueChange={(value) => handleSliderChange('basic', value)}
+            minimumValue={0}
+            maximumValue={100}
+            activeColor="#2E86AB"
+            containerStyle={styles.slider}
+          />
+          
+          <Typography p muted>Custom Color Slider: {sliderValues.customColor}</Typography>
+          <Slider
+            value={sliderValues.customColor}
+            onValueChange={(value) => handleSliderChange('customColor', value)}
+            minimumValue={0}
+            maximumValue={100}
+            activeColor="#FF6B6B"
+            containerStyle={styles.slider}
+          />
+        </View>
+
+        {/* Advanced Sliders */}
+        <View style={styles.subsection}>
+          <Typography h4 bold>Advanced Sliders</Typography>
+          <Typography p muted>Custom Range Slider: {sliderValues.customRange}</Typography>
+          <Slider
+            value={sliderValues.customRange}
+            onValueChange={(value) => handleSliderChange('customRange', value)}
+            minimumValue={0}
+            maximumValue={200}
+            activeColor="#4ECDC4"
+            containerStyle={styles.slider}
+          />
+          
+          <Typography p muted>Stepped Slider: {sliderValues.stepped} (step: 5)</Typography>
+          <Slider
+            value={sliderValues.stepped}
+            onValueChange={(value) => handleSliderChange('stepped', value)}
+            minimumValue={0}
+            maximumValue={100}
+            step={5}
+            activeColor="#9B59B6"
+            containerStyle={styles.slider}
+          />
+        </View>
+
+        {/* Special Sliders */}
+        <View style={styles.subsection}>
+          <Typography h4 bold>Special Sliders</Typography>
+          <Typography p muted>Disabled Slider: {sliderValues.disabled}</Typography>
+          <Slider
+            value={sliderValues.disabled}
+            onValueChange={(value) => handleSliderChange('disabled', value)}
+            minimumValue={0}
+            maximumValue={100}
+            disabled={true}
+            activeColor="#95A5A6"
+            containerStyle={styles.slider}
+          />
+          
+          <Typography p muted>Small Range Slider: {sliderValues.smallRange}</Typography>
+          <Slider
+            value={sliderValues.smallRange}
+            onValueChange={(value) => handleSliderChange('smallRange', value)}
+            minimumValue={0}
+            maximumValue={10}
+            step={1}
+            activeColor="#E67E22"
+            containerStyle={styles.slider}
+          />
+        </View>
+
+        {/* Interactive Example */}
+        <View style={styles.subsection}>
+          <Typography h4 bold>Interactive Example</Typography>
+          <Typography p muted>
+            All slider values: Basic: {sliderValues.basic} | Custom: {sliderValues.customColor} | Range: {sliderValues.customRange} | Stepped: {sliderValues.stepped} | Small: {sliderValues.smallRange}
+          </Typography>
+          <Button 
+            color="primary" 
+            onPress={() => setSliderValues({
+              basic: 50,
+              customColor: 30,
+              customRange: 75,
+              stepped: 25,
+              disabled: 40,
+              smallRange: 2,
+            })}
+            style={styles.button}
+          >
+            <Typography color="white">Reset All Sliders</Typography>
           </Button>
         </View>
       </View>

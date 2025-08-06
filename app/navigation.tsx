@@ -1,8 +1,6 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import NavBar from '../components/NavBar';
-import Typography from '../components/ui/ions/text';
-import Button from '../components/ui/atoms/Button';
+import {Toast,NavBar, DeckSwiper, Accordion, Card, Slider, Text as Typography, Button, Icon, Block} from 'galio-framework'
 
 export default function NavigationScreen() {
   const [navBarTitle, setNavBarTitle] = React.useState('GalioModern');
